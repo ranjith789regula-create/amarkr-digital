@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>AMarkR Digital Solutions | Think Digital. Grow Beyond.</title>
+<meta name="description" content="Websites, lead generation, WhatsApp automation, CRM and monthly digital care for businesses in India and abroad. Clear prices in INR and USD." />
+<meta name="theme-color" content="#1f4e5f" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+:root{--olive:#1f4e5f;--olive-dark:#163a48;--tint:#e3eef0;--text:#1c2b33;--muted:#3e4f58;--rule:#d5dfe2;--bg:#eef3f4;--card:#ffffff}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--text);font-family:'Libre Baskerville',Georgia,serif;font-size:17.5px;line-height:1.7;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0)}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:900;line-height:1.15;color:var(--text)}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+.amp{font-family:Arial,Helvetica,sans-serif;font-style:normal;font-weight:400}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+.label{display:block;font-size:0.86rem;letter-spacing:.12em;text-transform:uppercase;color:var(--olive);font-weight:700;margin-bottom:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:3px;font-size:1.01rem;padding:12px 20px;cursor:pointer;border:1px solid var(--olive);background:var(--olive);color:#fff;text-align:center}
+.btn:hover{background:var(--olive-dark)}
+.btn-line{background:var(--card);color:var(--olive)}
+.btn-line:hover{background:var(--tint)}
+.btn-block{width:100%}
+.section{padding:60px 0;border-top:1px solid var(--rule)}
+.head{margin-bottom:30px;max-width:660px}
+.head h2{font-size:clamp(2.09rem,4vw,2.75rem);margin-bottom:10px}
+.head p{color:var(--muted)}
+.hl{font-weight:700}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:90;background:var(--olive);border-bottom:none}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:68px}
+.logo{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:clamp(1.26rem,3.3vw,1.71rem);color:#ffffff;line-height:1.1}
+.logo small{display:block;font-family:'Libre Baskerville',Georgia,serif;font-weight:400;font-size:0.68rem;letter-spacing:.16em;color:#d9d6c8;margin-top:2px}
+.nav{display:none;gap:26px}
+.nav a{font-size:0.99rem;color:#ffffff;padding:4px 0;border-bottom:2px solid transparent}
+.nav a.on,.nav a:hover{border-bottom-color:#ffffff}
+.header-actions .btn{background:#ffffff;color:var(--olive);border-color:#ffffff}
+.header-actions{display:flex;gap:10px;align-items:center}
+.menu-btn{display:inline-flex;padding:9px 12px;border:1px solid var(--rule);background:var(--card);font-size:0.83rem;letter-spacing:.1em;cursor:pointer;border-radius:3px}
+.drawer{display:none;flex-direction:column;padding:4px 22px 14px;border-top:1px solid var(--rule);background:var(--card)}
+.drawer.open{display:flex}
+.drawer a{padding:12px 0;border-bottom:1px solid var(--rule)}
+
+/* Pages */
+.page{display:none}
+.page.on{display:block}
+
+/* Home hero */
+.hero{padding:68px 0 58px}
+.hero h1{font-size:clamp(2.53rem,5.4vw,4.07rem);max-width:18ch;margin-bottom:18px}
+.hero .lead{font-size:1.14rem;color:var(--muted);max-width:58ch;margin-bottom:28px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:20px;border-top:1px solid var(--rule);padding-top:22px}
+.facts strong{display:block;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:1.16rem}
+.facts span{font-size:0.95rem;color:var(--muted)}
+
+/* Stages */
+.stages{display:grid;gap:18px}
+.stage{display:flex;flex-direction:column;gap:8px;text-align:left;background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:24px;cursor:pointer;color:inherit}
+.stage:hover{border-color:var(--olive)}
+.stage h3{font-size:1.54rem}
+.stage p{color:var(--muted);font-size:1.02rem}
+.stage em{font-style:normal;font-weight:700;color:var(--olive);font-size:0.97rem;margin-top:auto;padding-top:6px}
+
+/* Steps */
+.steps{display:grid;gap:26px}
+.step .n{display:block;font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:1.76rem;color:var(--olive);margin-bottom:6px}
+.step h3{font-size:1.38rem;margin-bottom:8px}
+.step p{font-size:1.02rem;color:var(--muted)}
+
+/* Founder */
+.founder{display:grid;gap:30px}
+.founder blockquote{font-size:1.21rem;line-height:1.65;font-style:normal}
+.founder .sig{margin-top:14px;font-size:0.99rem;color:var(--muted)}
+.promises{list-style:none;display:flex;flex-direction:column;gap:12px;font-size:1.04rem;color:var(--muted)}
+.promises li{padding-left:18px;position:relative}
+.promises li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:2px;background:var(--olive)}
+
+/* FAQ */
+details{border-bottom:1px solid var(--rule);padding:18px 0}
+details:first-of-type{border-top:1px solid var(--rule)}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font-size:1.32rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;font-size:1.02rem;color:var(--muted)}
+
+/* Toolbar */
+.toolbar{display:flex;flex-direction:column;gap:14px;margin-bottom:28px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:3px;align-self:flex-start;overflow:hidden;background:var(--card)}
+.seg button,.pills button{border:0;background:var(--card);color:var(--text);font-size:0.95rem;padding:9px 14px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button.on,.pills button.on{background:var(--olive);color:#fff}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills button{border:1px solid var(--rule);border-radius:3px}
+
+/* Cards */
+.grid{display:grid;gap:20px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.card.rec{border:2px solid var(--olive);background:var(--tint)}
+.card .num{font-size:0.84rem;letter-spacing:.1em;text-transform:uppercase;color:var(--olive);font-weight:700}
+.card h3{font-size:1.49rem;margin:6px 0 8px}
+.card .desc{font-size:1.01rem;color:var(--muted)}
+.price{font-size:1.01rem;color:var(--muted)}
+.price small{display:block;font-size:0.88rem;color:var(--muted)}
+.price b{font-weight:700;font-size:1.16rem;color:var(--text)}
+.price span{font-size:0.88rem;color:var(--muted)}
+.list{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:0.99rem;color:var(--muted)}
+.list li{padding-left:16px;position:relative}
+.list li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:2px;background:var(--olive)}
+.empty{color:var(--muted);padding:12px 0}
+
+/* Contact */
+.contact{display:grid;gap:32px}
+.contact p.lead{color:var(--muted);margin:12px 0 22px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.meta{border-top:1px solid var(--rule)}
+.meta div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding:12px 0;font-size:1.02rem}
+.meta span{color:var(--muted)}
+.meta strong{font-weight:700;text-align:right}
+.social{display:flex;gap:20px;margin-top:20px;font-size:0.99rem}
+.social a{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.social a:hover{text-decoration:underline}
+.social svg{width:18px;height:18px;fill:currentColor;flex-shrink:0}
+
+footer{padding:36px 0 96px;border-top:1px solid var(--rule);font-size:0.94rem;color:var(--muted)}
+.foot{display:flex;flex-direction:column;gap:10px;justify-content:space-between}
+.foot .fb{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:1.43rem;color:var(--olive)}
+
+/* Mobile bar */
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--card);border-top:1px solid var(--rule);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:10px}
+.sticky-cta .btn{flex:1;padding:12px}
+
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;padding:16px;z-index:100}
+.modal.open{display:flex}
+.panel{background:var(--card);border-radius:4px;padding:26px 22px;width:100%;max-width:500px;max-height:92vh;overflow:auto}
+.panel-head{display:flex;justify-content:space-between;gap:12px;margin-bottom:18px}
+.panel h3{font-size:1.71rem}
+.x{background:none;border:0;font-size:1.76rem;cursor:pointer;line-height:1}
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fg label{font-size:0.94rem;color:var(--muted)}
+.fg input,.fg select,.fg textarea{border:1px solid var(--rule);border-radius:3px;padding:11px 12px;background:var(--card);color:var(--text);font-size:1.03rem}
+.actions{display:grid;gap:10px}
+.hint{font-size:0.88rem;color:var(--muted);margin-top:12px}
+
+@media (min-width:700px){.facts{grid-template-columns:repeat(4,1fr)}.stages{grid-template-columns:repeat(3,1fr)}.grid.d3{grid-template-columns:repeat(3,1fr)}.steps{grid-template-columns:repeat(3,1fr)}.founder{grid-template-columns:1.3fr .7fr}.contact{grid-template-columns:1fr 1fr}.actions{grid-template-columns:1fr 1fr}.foot{flex-direction:row;align-items:flex-end}}
+@media (min-width:900px){.nav{display:flex}.menu-btn{display:none}.drawer{display:none!important}.sticky-cta{display:none}footer{padding-bottom:36px}}
+@media (max-width:899px){.grid.d3{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#home" class="logo" aria-label="AMarkR Digital Solutions home">AMarkR DIGITAL SOLUTIONS<small>THINK DIGITAL. GROW BEYOND.</small></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#home" data-p="home">Home</a>
+      <a href="#services" data-p="services">Services <span class="amp">&amp;</span> Prices</a>
+      <a href="#contact" data-p="home">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn" onclick="openBooking('General Service Booking')">Book Now</button>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer">MENU</button>
+    </div>
+  </div>
+  <div class="drawer" id="drawer">
+    <a href="#home">Home</a>
+    <a href="#services">Services <span class="amp">&amp;</span> Prices</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<!-- PAGE 1: HOME -->
+<main class="page" id="page-home">
+  <section class="hero">
+    <div class="wrap">
+      <span class="label">Digital systems for growing businesses</span>
+      <h1>Turn more visitors into <span class="hl">paying customers</span>.</h1>
+      <p class="lead">We build the websites, lead systems, WhatsApp follow-ups and content that help your business get found, answer faster and keep customers coming back. You start with the one thing that matters most right now.</p>
+      <div class="hero-ctas" style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px">
+        <a href="#services" class="btn">See Services and Prices</a>
+        <a href="#contact" class="btn btn-line">Talk to Us</a>
+      </div>
+      <div class="facts">
+        <div><strong>₹ and $</strong><span>Prices in India and global currency</span></div>
+        <div><strong>Fixed starts</strong><span>Scope confirmed before any work</span></div>
+        <div><strong>WhatsApp first</strong><span>Quick replies to every request</span></div>
+        <div><strong>Monthly care</strong><span>Support after launch</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head">
+        <span class="label">Start here</span>
+        <h2>Which stage is your business in?</h2>
+        <p>Most businesses do not need all 12 services at once. Choose the stage that sounds like you and we will show the services that fit.</p>
+      </div>
+      <div class="stages">
+        <button class="stage" onclick="pickStage('setup')">
+          <h3>Just starting out</h3>
+          <p>A new shop or idea that needs a clean launch: brand basics, business accounts and a simple digital plan.</p>
+          <em>See launch services →</em>
+        </button>
+        <button class="stage" onclick="pickStage('web')">
+          <h3>Ready to be found</h3>
+          <p>Customers cannot find or trust you online yet. You need a strong website, local visibility and reviews.</p>
+          <em>See web and local services →</em>
+        </button>
+        <button class="stage" onclick="pickStage('systems')">
+          <h3>Growing and busy</h3>
+          <p>Leads arrive faster than you can answer. You need follow-ups, a pipeline and automation so nothing slips.</p>
+          <em>See growth systems →</em>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head">
+        <span class="label">How it works</span>
+        <h2>Three steps, no long sales cycle</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="n">01</span><h3>Choose your stage or service</h3><p>Pick the setup, website, lead system or care plan that fits your biggest need today.</p></div>
+        <div class="step"><span class="n">02</span><h3>Confirm scope and timeline</h3><p>We agree deliverables, starting price and turnaround with you in writing before any payment.</p></div>
+        <div class="step"><span class="n">03</span><h3>Launch and grow</h3><p>Go live with clean assets and faster follow-ups, with optional monthly care to keep momentum.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap founder">
+      <div>
+        <span class="label">A note from the founder</span>
+        <blockquote>Good customers do not buy once. They stay where they feel understood, answered quickly and taken care of. That is what we build for, whether you run a shop in a market yard or sell across borders.</blockquote>
+        <p class="sig">Regula Ranjit, Founder</p>
+      </div>
+      <ul class="promises">
+        <li>We confirm scope and price before work starts.</li>
+        <li>We recommend the smallest service that solves your problem.</li>
+        <li>We build things you can run yourself after handover.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><span class="label">Questions</span><h2>Frequently asked</h2></div>
+      <details open><summary>Do I need all 12 services?</summary><p>No. Most clients start with one or two services that solve an immediate problem, then add more as the business grows.</p></details>
+      <details><summary>Why are there two currencies?</summary><p>We work with clients in India (₹) and abroad ($). Switch currency on the Services and Prices page. The scope is the same either way.</p></details>
+      <details><summary>How long does a setup take?</summary><p>It depends on the service and how quickly approvals and content arrive. We confirm a timeline during scoping.</p></details>
+      <details><summary>Is the starting price the final price?</summary><p>Starting prices cover the listed deliverables. Extra pages, custom features or higher volumes are quoted in advance.</p></details>
+      <details><summary>Can you work with my existing website or accounts?</summary><p>Yes. We review what you have first, then recommend what to keep, fix or replace.</p></details>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap contact">
+      <div>
+        <span class="label">Business desk</span>
+        <h2>Let's talk about your next step</h2>
+        <p class="lead">Send us a message for a service booking, a multi-service project or a monthly care plan. We reply on WhatsApp or email at <a href="mailto:amarkrdigitalsolutions@gmail.com" style="text-decoration:underline">amarkrdigitalsolutions@gmail.com</a>.</p>
+        <div class="links">
+          <a class="btn" href="https://wa.me/919573855262?text=Hello%20AMarkR%20Digital%20Solutions%2C%20I%20would%20like%20to%20book%20a%20service." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="btn btn-line" href="mailto:amarkrdigitalsolutions@gmail.com?subject=Service%20Booking%20Inquiry">Email</a>
+        </div>
+        <div class="social">
+          <a href="https://www.instagram.com/amarkrdigital" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2-.1-1.2-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4 1.2-.1 1.6-.1 4.8-.1zm0-2.2c-3.3 0-3.7 0-4.9.1-1.3.1-2.2.3-3 .6-.8.3-1.5.7-2.2 1.4-.7.7-1.1 1.4-1.4 2.2-.3.8-.5 1.7-.6 3C-.2 8.3-.2 8.7-.2 12s0 3.7.1 4.9c.1 1.3.3 2.2.6 3 .3.8.7 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.7.5 3 .6 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c1.3-.1 2.2-.3 3-.6.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.7.6-3 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.3-.3-2.2-.6-3-.3-.8-.7-1.5-1.4-2.2-.7-.7-1.4-1.1-2.2-1.4-.8-.3-1.7-.5-3-.6-1.2-.1-1.6-.1-4.9-.1zm0 5.8A6.2 6.2 0 1 0 18.2 12 6.2 6.2 0 0 0 12 5.8zm0 10.2A4 4 0 1 1 16 12a4 4 0 0 1-4 4zm6.4-11.8a1.45 1.45 0 1 1-1.45-1.45A1.45 1.45 0 0 1 18.4 4.2z"/></svg><span>Instagram</span></a>
+          <a href="https://www.facebook.com/profile.php?id=61596719320234&mibextid=ZbWKwL" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.7 0H1.3C.6 0 0 .6 0 1.3v21.4c0 .7.6 1.3 1.3 1.3h11.5v-9.3H9.7v-3.6h3.1V8.4c0-3.1 1.9-4.8 4.7-4.8 1.3 0 2.5.1 2.8.1v3.2h-1.9c-1.5 0-1.8.7-1.8 1.8v2.3h3.6l-.5 3.6h-3.1V24h6.1c.7 0 1.3-.6 1.3-1.3V1.3C24 .6 23.4 0 22.7 0z"/></svg><span>Facebook</span></a>
+          <a href="https://www.youtube.com/@amarkrdigitalsolutions" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg><span>YouTube</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- PAGE 2: SERVICES & PRICES -->
+<main class="page" id="page-services">
+  <section class="section" style="border-top:0;padding-top:50px">
+    <div class="wrap">
+      <div class="head">
+        <span class="label">Services and prices</span>
+        <h2>12 services, one clear price each</h2>
+        <p>Prices are starting points. Your final scope is confirmed on WhatsApp or email before anything begins.</p>
+      </div>
+      <div class="toolbar">
+        <div class="seg" role="group" aria-label="Currency">
+          <button id="cINR" class="on" onclick="setCur('INR')">India (₹)</button>
+          <button id="cUSD" onclick="setCur('USD')">USA / Global ($)</button>
+        </div>
+        <div class="pills" role="group" aria-label="Filter services">
+          <button class="on" data-f="all" onclick="setFilter('all')">All 12</button>
+          <button data-f="setup" onclick="setFilter('setup')">Launch <span class="amp">&amp;</span> Setup</button>
+          <button data-f="web" onclick="setFilter('web')">Web <span class="amp">&amp;</span> Commerce</button>
+          <button data-f="growth" onclick="setFilter('growth')">Growth <span class="amp">&amp;</span> Leads</button>
+          <button data-f="systems" onclick="setFilter('systems')">Systems <span class="amp">&amp;</span> Scale</button>
+        </div>
+      </div>
+      <div class="grid d3" id="divGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="care">
+    <div class="wrap">
+      <div class="head">
+        <span class="label">Monthly care</span>
+        <h2>Ongoing support, month after month</h2>
+        <p>Keep your presence active and responsive without chasing freelancers or letting leads go cold.</p>
+      </div>
+      <div class="grid d3" id="careGrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="fb">AMarkR DIGITAL SOLUTIONS</div>
+      <div>THINK DIGITAL. GROW BEYOND.</div>
+    </div>
+    <div>Founder: Regula Ranjit<br>Telangana, India<br>+91 95738 55262<br><a href="mailto:amarkrdigitalsolutions@gmail.com" style="text-decoration:underline">amarkrdigitalsolutions@gmail.com</a><br><br>© <span id="yr">2026</span> AMarkR Digital Solutions</div>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a class="btn btn-line" href="#services">Prices</a>
+  <button class="btn" onclick="openBooking('General Service Booking')">Book Now</button>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="panel">
+    <div class="panel-head">
+      <h3 id="mTitle">Book a service</h3>
+      <button class="x" aria-label="Close" onclick="closeBooking()">×</button>
+    </div>
+    <form onsubmit="sendWA(event)">
+      <div class="fg"><label for="svc">Service or plan</label><select id="svc"></select></div>
+      <div class="fg"><label for="nm">Your name</label><input id="nm" required /></div>
+      <div class="fg"><label for="bn">Business or brand name</label><input id="bn" required /></div>
+      <div class="fg"><label for="ct">WhatsApp or phone number</label><input id="ct" required placeholder="+91 or +1" /></div>
+      <div class="fg"><label for="nt">What would you like to achieve?</label><textarea id="nt" rows="3"></textarea></div>
+      <div class="actions">
+        <button type="submit" class="btn">Send via WhatsApp</button>
+        <button type="button" class="btn btn-line" onclick="sendMail()">Send via Email</button>
+      </div>
+      <p class="hint">Your message opens in WhatsApp or your email app. Nothing is stored on this page.</p>
+    </form>
+  </div>
+</div>
+
+<script>
+const D = [
+ {c:"setup",t:"Business Consulting & Digital Setup",d:"A practical digital roadmap and foundational accounts so you launch cleanly.",i:"₹12,000",u:"$180",l:["Digital strategy consultation","Business email and WhatsApp Business setup","Social and company-page setup","Platform selection guidance"]},
+ {c:"web",t:"Websites, Landing Pages & E-Commerce",d:"Fast, mobile-first sites and storefronts built to turn visitors into inquiries.",i:"₹18,000",u:"$275",l:["Service and business landing pages","Mobile-first layout and speed polish","Catalog or product showcase","WhatsApp and contact form integration"]},
+ {c:"growth",t:"Performance Ads & Lead Generation",d:"Campaigns aimed at real prospects and inquiries, not vanity clicks.",i:"₹15,000",u:"$240",l:["Audience targeting and offer positioning","Ad creative direction and copy","Lead capture and inquiry tracking","Performance review and optimisation"]},
+ {c:"growth",t:"Social Media & Content Engine",d:"Consistent, on-brand publishing that builds trust with your audience.",i:"₹14,000",u:"$220",l:["Content calendar and topic planning","Branded post and short-form concepts","Captions with clear calls to action","Profile, highlights and link alignment"]},
+ {c:"setup",t:"Brand Identity & Creative Assets",d:"Colour, type and visual templates that make your brand recognisable.",i:"₹11,000",u:"$165",l:["Logo and colour palette","Typography and style rules","Social and promo graphic templates","Export-ready files for print and web"]},
+ {c:"growth",t:"Local Search, Maps & Reputation",d:"Help nearby customers find you on search and maps, with accurate details and reviews.",i:"₹8,500",u:"$130",l:["Google Business Profile setup and audit","Services, hours and location polish","Customer review request workflow","Local visibility checklist"]},
+ {c:"systems",t:"WhatsApp Automation & Follow-Up",d:"Reply fast, answer common questions automatically and follow up before leads go cold.",i:"₹13,500",u:"$210",l:["Greeting, away and quick-reply flows","Inquiry routing by service","Follow-up sequences for open leads","Booking confirmations and reminders"]},
+ {c:"systems",t:"CRM, Lead Tracking & Sales Pipeline",d:"Every inquiry, quote and follow-up in one place, so no opportunity is forgotten.",i:"₹12,500",u:"$195",l:["Lead stages and pipeline organisation","Follow-up reminders by source","Quote and proposal tracking","Simple walkthrough for your team"]},
+ {c:"web",t:"AI Workflows & Productivity Systems",d:"AI-assisted workflows for drafting, research, reporting and daily operations.",i:"₹10,000",u:"$155",l:["Prompt and SOP playbooks for daily tasks","Content repurposing workflows","Customer reply and summary templates","Hands-on guidance for safe use"]},
+ {c:"growth",t:"Conversion Copy, Offers & Funnels",d:"Clear messaging that explains what you do, why it matters and what to do next.",i:"₹9,500",u:"$150",l:["Headline, value proposition and page copy","Offer and service-tier framing","FAQ and objection-handling sections","Call-to-action and inquiry flow polish"]},
+ {c:"systems",t:"Analytics, Reporting & Growth Audits",d:"Find what brings inquiries and where people drop off, so every rupee works harder.",i:"₹8,000",u:"$125",l:["Website, inquiry and campaign review","Conversion bottleneck diagnosis","Simple weekly and monthly KPI tracker","Prioritised list of quick wins"]},
+ {c:"systems",t:"Custom Growth & Expansion Consulting",d:"Tailored execution for multi-location businesses, new product lines and new markets.",i:"₹20,000",u:"$320",l:["Multi-division rollout planning","New launch or market-entry support","Vendor and channel coordination","Milestone tracking and priority reviews"]}
+];
+const CARE = [
+ {tag:"Essential",rec:false,t:"Care Lite",i:"₹9,500",u:"$150",s:"Keeps your core digital presence clean, updated and responsive.",l:["Monthly website and listing updates","8 branded social and promo creatives","Inquiry and lead-flow checkup","Priority WhatsApp support"]},
+ {tag:"Most popular",rec:true,t:"Growth Care",i:"₹18,500",u:"$290",s:"For active businesses growing leads, content and customer follow-ups.",l:["Everything in Care Lite","16 content assets and campaign tweaks","WhatsApp and lead follow-up tuning","Monthly performance summary"]},
+ {tag:"Full partner",rec:false,t:"Scale & Partner Care",i:"₹32,000",u:"$490",s:"Dedicated ongoing execution across web, campaigns, automation and new initiatives.",l:["Everything in Growth Care","Ongoing landing page and funnel updates","Workflow and CRM refinement","Direct priority planning"]}
+];
+let cur="INR", flt="all";
+const fmt=s=>s.split("&").map(p=>p.replace(/</g,"&lt;")).join('<span class="amp">&amp;</span>');
+
+function renderDiv(){
+  const list=D.map((d,k)=>({...d,k})).filter(d=>flt==="all"||d.c===flt);
+  document.getElementById("divGrid").innerHTML = list.length ? list.map(d=>`
+    <article class="card">
+      <div>
+        <div class="num">Service ${String(d.k+1).padStart(2,"0")}</div>
+        <h3>${fmt(d.t)}</h3>
+        <p class="desc">${fmt(d.d)}</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="price"><small>Starting from</small><b>${cur==="INR"?d.i:d.u}</b></div>
+        <ul class="list">${d.l.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul>
+        <button class="btn btn-block" onclick="openBooking('${d.t.replace(/'/g,"\\'")}')">Book this service</button>
+      </div>
+    </article>`).join("") : `<p class="empty">No services in this group.</p>`;
+}
+function renderCare(){
+  document.getElementById("careGrid").innerHTML = CARE.map(p=>`
+    <article class="card ${p.rec?"rec":""}">
+      <div>
+        <div class="num">${p.tag}</div>
+        <h3>${fmt(p.t)}</h3>
+        <p class="desc">${fmt(p.s)}</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="price"><small>Per month</small><b>${cur==="INR"?p.i:p.u}</b> <span>/ month</span></div>
+        <ul class="list">${p.l.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul>
+        <button class="btn ${p.rec?"":"btn-line"} btn-block" onclick="openBooking('Monthly Care: ${p.t}')">Choose ${fmt(p.t)}</button>
+      </div>
+    </article>`).join("");
+}
+function setCur(c){cur=c;document.getElementById("cINR").classList.toggle("on",c==="INR");document.getElementById("cUSD").classList.toggle("on",c==="USD");renderDiv();renderCare();}
+function setFilter(f){flt=f;document.querySelectorAll(".pills button").forEach(b=>b.classList.toggle("on",b.dataset.f===f));renderDiv();}
+function pickStage(f){setFilter(f);location.hash="services";}
+
+function showPage(){
+  const h=(location.hash||"#home").slice(1);
+  const p=h==="services"?"services":"home";
+  document.getElementById("page-home").classList.toggle("on",p==="home");
+  document.getElementById("page-services").classList.toggle("on",p==="services");
+  document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("on",a.dataset.p===p));
+  if(h==="contact"){setTimeout(()=>document.getElementById("contact").scrollIntoView(),0);}
+  else window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",showPage);
+
+function openBooking(name){
+  const s=document.getElementById("svc");
+  const opts=["Service Booking","Monthly Care Plan",...D.map(d=>d.t),...CARE.map(p=>"Monthly Care: "+p.t)];
+  if(!opts.includes(name)) opts.unshift(name);
+  s.innerHTML=opts.map(o=>`<option ${o===name?"selected":""}>${fmt(o).replace(/<[^>]+>/g,"")}</option>`).join("");
+  document.getElementById("modal").classList.add("open");
+  setTimeout(()=>document.getElementById("nm").focus(),50);
+}
+function closeBooking(){document.getElementById("modal").classList.remove("open");}
+function msg(){
+  const v=id=>document.getElementById(id).value.trim()||"Not provided";
+  return `Hello AMarkR Digital Solutions,\n\nI would like to inquire about: ${document.getElementById("svc").value}\nName: ${v("nm")}\nBusiness: ${v("bn")}\nContact: ${v("ct")}\nGoal / Notes: ${v("nt")}`;
+}
+function sendWA(e){e.preventDefault();window.open("https://wa.me/919573855262?text="+encodeURIComponent(msg()),"_blank","noopener,noreferrer");}
+function sendMail(){
+  const addr="amarkrdigitalsolutions@gmail.com";
+  const sub=encodeURIComponent("Inquiry: "+document.getElementById("svc").value+" - AMarkR Digital Solutions");
+  const body=msg();
+  if(navigator.clipboard){navigator.clipboard.writeText(addr+"\n\n"+body).catch(()=>{});}
+  window.open("mailto:"+addr+"?subject="+sub+"&body="+encodeURIComponent(body),"_blank");
+}
+document.getElementById("menuBtn").addEventListener("click",function(){const o=document.getElementById("drawer").classList.toggle("open");this.setAttribute("aria-expanded",String(o));});
+document.querySelectorAll("#drawer a").forEach(a=>a.addEventListener("click",()=>{document.getElementById("drawer").classList.remove("open");document.getElementById("menuBtn").setAttribute("aria-expanded","false");}));
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeBooking();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeBooking();});
+document.getElementById("yr").textContent=new Date().getFullYear();
+renderDiv();renderCare();showPage();
+</script>
+</body>
+</html>
